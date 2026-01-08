@@ -1,4 +1,3 @@
-"use client"; // jika page ini juga pakai useSearchParams
 import Navbar from "@/components/nav";
 import HeroSection from "@/components/HeroSection";
 import BlessingSection from "@/components/BlessingSection";
@@ -11,12 +10,18 @@ import RsvpSection from "@/components/RsvpSection";
 import Footer from "@/components/Footer";
 import InvitationCard from "@/components/InvitationCard";
 
-export default function Home() {
+interface HomePageProps {
+  searchParams?: { guest?: string } | Promise<{ guest?: string }>;
+}
+
+export default async  function Home({ searchParams }: HomePageProps) {
+  const params = await searchParams;
+  const guestName = params?.guest ?? "Guest";
   return (
     <>
       <Navbar />
       <HeroSection />
-      <InvitationCard />
+      <InvitationCard guest={guestName}/>
       <BlessingSection />
       <CoupleSection />
       <LoveStory />

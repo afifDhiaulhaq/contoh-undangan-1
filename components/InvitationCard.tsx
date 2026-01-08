@@ -1,10 +1,10 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
+interface InvitationCardProps {
+    guest: string;
+}
 
-export default function InvitationCard() {
-    const searchParams = useSearchParams();
-    const guestName = searchParams.get("guest") || "Guest";
+export default function InvitationCard({ guest }: InvitationCardProps) {
     return (
         <section className="py-16 px-4 bg-batik-pattern bg-fixed">
         <div className="max-w-xl mx-auto">
@@ -30,7 +30,7 @@ export default function InvitationCard() {
             </p>
             <h3 className="font-serif text-3xl text-charcoal mb-6">
                 Mr. / Mrs. / Ms. <br />
-                <span className="text-primary italic">{guestName}</span>
+                <span className="text-primary italic">{guest}</span>
             </h3>
             <p className="text-text-body leading-relaxed mb-6">
                 With great joy and gratitude, we cordially invite you to celebrate our wedding day. Your presence would be our greatest honor as we embark on this beautiful journey together.
