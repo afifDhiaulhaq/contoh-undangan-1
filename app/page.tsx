@@ -1,4 +1,4 @@
-import Image from "next/image";
+"use client"; // jika page ini juga pakai useSearchParams
 import Navbar from "@/components/nav";
 import HeroSection from "@/components/HeroSection";
 import BlessingSection from "@/components/BlessingSection";
